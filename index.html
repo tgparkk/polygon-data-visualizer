@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2N각형 그리기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>2N각형 그리기</h1>
+            <p>2N각형의 N값과 각 지름의 길이를 입력하여 도형을 그려보세요.</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="input-section">
+                    <div class="n-input">
+                        <label for="n-value">N값 (2N각형의 N):</label>
+                        <input type="number" id="n-value" min="3" max="50" value="3" placeholder="3 이상의 숫자">
+                        <button id="generate-inputs">지름 입력칸 생성</button>
+                        <div class="info-text">
+                            <small>2N = <span id="total-sides">6</span>각형이 생성됩니다</small>
+                        </div>
+                    </div>
+
+                    <div class="sides-container" id="diagonals-container">
+                        <!-- 동적으로 생성되는 지름 길이 입력칸들 -->
+                    </div>
+
+                    <div class="data-integration" id="data-integration" style="display: none;">
+                        <h4>업로드된 데이터 활용</h4>
+                        <div class="integration-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="use-thickness-data">
+                                Thickness 데이터를 지름 길이로 사용
+                            </label>
+                            <button id="apply-data" class="apply-btn">데이터 적용</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="draw-polygon" class="primary-btn">도형 그리기</button>
+                        <button id="clear-canvas" class="secondary-btn">지우기</button>
+                    </div>
+                </div>
+
+                <div class="file-upload-section">
+                    <h3>데이터 파일 업로드</h3>
+                    <div class="file-upload-container">
+                        <input type="file" id="file-input" accept=".txt" style="display: none;">
+                        <button id="file-upload-btn" class="file-upload-btn">파일 선택</button>
+                        <span id="file-name" class="file-name">선택된 파일 없음</span>
+                    </div>
+                    <div class="file-info">
+                        <small>CSV 형태의 .txt 파일을 업로드하세요</small>
+                        <br>
+                        <button id="create-sample-data" class="sample-btn">샘플 데이터 생성</button>
+                        <br>
+                        <label class="checkbox-label" style="margin-top: 8px;">
+                            <input type="checkbox" id="auto-apply-data" checked>
+                            업로드 시 자동으로 데이터 적용
+                        </label>
+                    </div>
+                </div>
+
+                <div class="data-display-section" id="data-display" style="display: none;">
+                    <h3>업로드된 데이터</h3>
+                    <div class="data-table-container">
+                        <table id="data-table" class="data-table">
+                            <!-- 동적으로 생성되는 테이블 -->
+                        </table>
+                    </div>
+                    <div class="chart-section">
+                        <h4>Thickness 데이터 시각화</h4>
+                        <canvas id="thickness-chart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="zoom-controls">
+                    <h3>확대/축소</h3>
+                    <div class="zoom-buttons">
+                        <button id="zoom-in">확대 (+)</button>
+                        <button id="zoom-out">축소 (-)</button>
+                        <button id="zoom-reset">원본 크기</button>
+                    </div>
+                    <div class="zoom-info">
+                        <span>현재 배율: <span id="zoom-level">100%</span></span>
+                        <br>
+                        <span class="actual-size-info">실제 크기: <span id="actual-size">100mm</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <div class="canvas-container">
+                    <canvas id="polygon-canvas" width="800" height="600"></canvas>
+                </div>
+                <div class="canvas-info">
+                    <p>단위: 10mm | 마우스 휠로도 확대/축소 가능</p>
+                    <p class="reference-info">빨간 점선: 100mm 기준선 (실제 크기)</p>
+                    <div class="measurement-legend">
+                        <h4>측정값 표시</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color diagonal"></span>
+                                <span>지름 길이 (점선)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color side"></span>
+                                <span>변의 길이</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color radius"></span>
+                                <span>반지름 (R)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color reference"></span>
+                                <span>100mm 기준선</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
